@@ -1,0 +1,185 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #333;
+    flex-direction: column;
+}
+
+.welcome-message {
+    font-size: 2em;
+    color: white;
+    position: absolute;
+    top: 10%;
+    text-align: center;
+    opacity: 0;
+    animation: fadeInText 3s ease-in-out forwards;
+}
+
+.container {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    animation: fadeIn 1s ease-out;
+    position: relative;
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input {
+    width: 80%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #ddd;
+    border-radius: 30px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    outline: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+input:focus {
+    border-color: #764ba2;
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    box-shadow: 0 10px 30px rgba(118, 75, 162, 0.3);
+    transform: translateY(-5px);
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 1.1em;
+    color: green;
+    animation: fadeInUp 1s ease-out;
+}
+
+
+/* Hacking Progress Bar */
+#hacking-container {
+    width: 80%;
+    margin-top: 20px;
+    text-align: center;
+    display: none;
+}
+
+#hacking-text {
+    color: #00FF00;
+    font-size: 1.5em;
+    font-family: 'Courier New', Courier, monospace;
+    margin-bottom: 10px;
+}
+
+#progress-bar {
+    width: 100%;
+    background-color: black;
+    border: 2px solid #00FF00;
+    border-radius: 5px;
+}
+
+#progress {
+    width: 0%;
+    height: 20px;
+    background-color: #00FF00;
+    border-radius: 3px;
+    animation: progressAnimation 3s ease-in-out;
+}
+
+@keyframes progressAnimation {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInText {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.site-list {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    width: 200px;
+}
+
+.site-list h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.site-list ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.site-list li {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.site-list li:hover {
+    background-color: #f0f0f0;
+}
+

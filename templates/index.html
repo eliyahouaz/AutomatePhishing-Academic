@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Cloner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='cs.css') }}">
+</head>
+<body>
+    <div class="welcome-message">Welcome to the project</div>
+        <div class="site-list">
+            <h2>Choose a site and click on it</h2>
+            <ul id="cloned-sites">
+                <li onclick="fillInput('https://www.facebook.com/?locale=fr_FR')">1. Facebook</li>
+                <li onclick="fillInput('https://www.linkedin.com/login')">2. linkedin</li>
+                <li onclick="fillInput('https://www.netflix.com/login')">3. Netflix</li>
+                <li onclick="fillInput('https://login.yahoo.com/?.src=ym&pspid=1197806870&activity=header-signin&.partner=none&.lang=fr-FR&.intl=fr&.done=https%3A%2F%2Fmail.yahoo.com%2Fd%3F.intl%3Dfr%26.lang%3Dfr-FR%26.partner%3Dnone%26.src%3Dfp%26activity%3Duh-mail')">4. Yahoo Mail</li>
+                <li onclick="fillInput('https://www.dropbox.com/login')">5. Dropbox</li>
+                <li onclick="fillInput('hhttps://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26app%3Ddesktop%26hl%3Dfr%26next%3Dhttps%253A%252F%252Fwww.youtube.com%252F&ec=65620&hl=fr&ifkv=Ab5oB3oFGglpBabPWXKZRcZw_Du8r9GAq96GEWaGA_wSSEm9Ysqm9mH4-v8sfGJakMPOtKDq2kfIsA&passive=true&service=youtube&uilel=3&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1897057807%3A1724785127514428&ddm=0')">6. Youtube</li>
+                <li onclick="fillInput('https://regint.technion.ac.il/user')">7. Technion</li>
+                <li onclick="fillInput('https://accounts.spotify.com/fr/login?continue=https%3A%2F%2Fopen.spotify.com%2Fintl-fr')">8. Spotify</li>
+                <li onclick="fillInput('https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=4765445b-32c6-49b0-83e6-1d93765276ca&redirect_uri=https%3A%2F%2Fwww.office.com%2Flandingv2&response_type=code%20id_token&scope=openid%20profile%20https%3A%2F%2Fwww.office.com%2Fv2%2FOfficeHome.All&response_mode=form_post&nonce=638603817981369708.Yjc1ZmM5YmYtNjM1Zi00YjFmLTlkMDQtNDMyNzg3MjNjYjM1ZDU0M2FiYmQtNWNkYy00YWM2LWJmMGEtYjFjMTFjOGU4Yzhm&ui_locales=en&mkt=en&client-request-id=49c24429-0559-407f-824d-0d31637489ff&state=aCQZ7Zi5RkoiqkCS3lyKXRecPBUY6pP66tKPPLPcOlpV_4tfdmLgSYjumjgASYs_c3zR27JOEGm-ikPGoWKBr6ybfA9QsSsj2rGRGxQfKcbBv70FZ8D-ityskIfxf0h1Dg0uqL3YSDZRse4cMLcALOyn5Q-KCwn_KY_lsVdVgoivqN1oGL4lA5YtjOGxh6UP-90LT9-1UrOw3N-Rui-6HiJNNZsU0xUh5qbAt6YH7ATPjpY1u5mgDEWN5fQDvHBYadhxVO7lGDSlAVok7i8D3A&x-client-SKU=ID_NET8_0&x-client-ver=7.5.1.0')">9. Microsoft</li>
+                <li onclick="fillInput('https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fmail.google.com%2Fmail%2F&ifkv=Ab5oB3onNqDhlYVz4N_D9qL0G6OHJOQJLW1Y5PGlZUVXmA69AmxXQLYeze_hFWIsQRjSuYPH7gnmtA&rip=1&sacu=1&service=mail&flowName=GlifWebSignIn&flowEntry=ServiceLogin&dsh=S1007761625%3A1724784950330083&ddm=0')">10. Gmail</li>
+                <li onclick="fillInput('https://moodle2.cs.huji.ac.il/nu20/login/index.php?slevel=4')">11. Hebrew University of Jerusalem - Moodle</li>
+            </ul>
+        </div>
+        <div class="container">
+        <h1>AUTOMATE PHISHING</h1>
+        <input type="text" id="urlInput" placeholder="Enter website URL">
+        <button id="cloneButton" onclick="startHacking()">Start the phishing attack</button>
+        <div id="message"></div>
+        <div id="clonedLink" style="margin-top: 20px;"></div>
+        <p>Your link ngrok : <a href="{{ ngrok_url }}" target="_blank">{{ ngrok_url }}</a></p>
+
+
+        <!-- Hacking Progress Bar -->
+        <div id="hacking-container">
+            <div id="hacking-text">Phishing attack in progress..</div>
+            <div id="progress-bar">
+                <div id="progress"></div>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js.js') }}"></script>
+    <script>
+        function fillInput(url) {
+            document.getElementById('urlInput').value = url;
+        }
+        function startHacking() {
+            document.getElementById('hacking-container').style.display = 'block';
+            var progressBar = document.getElementById('progress');
+            var width = 0;
+            var interval = setInterval(function() {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('hacking-container').style.display = 'none'; // Hide progress bar after completion
+
+                    document.getElementById('message').innerText = 'Site cloned successfully!';
+                } else {
+                    width++;
+                    progressBar.style.width = width + '%';
+                }
+            }, 50); // Adjust the speed of the progress here
+        }
+    </script>
+</body>
+</html>

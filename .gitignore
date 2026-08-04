@@ -1,0 +1,14 @@
+# Environnement virtuel
+venv/
+
+# Données sensibles générées par l'outil
+credentials.db
+instance/
+log.txt
+cloned_site/
+
+# Fichiers temporaires
+tempCodeRunnerFile.py
+__pycache__/
+*.pyc
+.vscode/
